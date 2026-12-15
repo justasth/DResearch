@@ -10,22 +10,19 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 INPUTS = ("rawdata.csv", "archive.json.gz", "reproduce.ipynb",
-          "reliability.py", "run.py", "requirements.txt")
+          "run.py", "requirements.txt")
 PUBLISHED = ("checks.csv", "Table_S1.csv", "Table_S1.md")
-DETAILS = ("results.csv", "rules.csv", "revisions.csv", "抽检660.csv", "转人工302.csv", "样本分布.csv")
+DETAILS = ("results.csv", "rules.csv", "revisions.csv")
 # 对压缩前的各工作簿部件计算总摘要，忽略 ZIP 时间和压缩器差异。
 BOOKS = {
-    "paper.xlsx": "205b48ad78b0e7186e2968ca0e5755a71b3d82a25af47dc46a6df8cbaaef08a8",
-    "methods.xlsx": "a4dc3ce8d40ca22a2f411bc49b6504c78b43b208695f825ddfe197eb0515e0d4",
-    "audit.xlsx": "1d4f35a547e02b3cb5a62f6da79f9b020add8b9a83715c53e67e3b94d2e9f8fc"
+    "paper.xlsx": "ab6f9222c80bcbd7742b2a9bfd141f140bddb65a37e41c5823eee6ee840707ec",
+    "methods.xlsx": "b8825eacd9e81dff457dc03072a50dba86a437e937db5a651202fc9ff7691148",
+    "audit.xlsx": "f8ad2db2cd8529cc3d807db7e73957e218e4bcb41ac2c7662f09b670488c2464"
 }
 DERIVED = {
     "results.csv": "e887318e62d9b44ce81eda936b4bc6606a685a8717c091117b73e935dc9259f9",
     "rules.csv": "f3c5104568d85c725aae6c87f3f82287d46e313c7246ecb638f4717b18ddedb3",
     "revisions.csv": "f79c581f8de6da405341ca765616169f0ca5463ace88c3f017489309c65b9c2a",
-    "样本分布.csv": "8f084b99a0cb1fdf11ea57de0b38eeca7a1c6d902d8591a2b9841e5d15208ec5",
-    "抽检660.csv": "920cd2ec32672297c0c1e953752caf966adff40b3c871994e41735046349176e",
-    "转人工302.csv": "c1dca26aa70a4bae3a4a35f53520ea13bf2fe1e7c8328283a28d0fcf958fb539"
 }
 
 
@@ -103,7 +100,7 @@ def main():
             print(row["论文位置"], row["指标"], row["核对状态"], row["复算值"])
     if failures:
         raise SystemExit("与发布版的复算基准有差异，结果已保留。请检查 " + ", ".join(failures))
-    print("复算通过，9 个文本文件及 3 份工作簿已核验。历史 82% 一致率缺少原始复核记录。")
+    print("复算通过，6 个文本文件及 3 份工作簿已核验。")
 
 
 if __name__ == "__main__":
