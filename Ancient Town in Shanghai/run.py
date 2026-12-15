@@ -60,7 +60,7 @@ def check_files(names, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="仅核对下载包内的 12 个文件")
+    parser.add_argument("--check", action="store_true", help="仅核对下载包内 SHA256SUMS 所列文件")
     parser.add_argument("--out", default=os.getenv("TOWN_OUTPUT") or "rebuilt",
                         help="结果目录，默认为程序目录下的 rebuilt")
     args = parser.parse_args()
