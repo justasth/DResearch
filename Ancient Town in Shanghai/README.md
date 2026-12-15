@@ -4,6 +4,8 @@
 
 [查阅结果](results.csv) · [核对论文](checks.csv) · [查看规则](rules.csv) · [下载统计与逐条依据工作簿](paper.xlsx) · [阅读 Notebook](reproduce.ipynb)
 
+[附表 S1　55种褒贬并存评价组合及其镇际分布](Table_S1.md) · [分镇统计矩阵（CSV）](Table_S1.csv)
+
 
 ## 相关性复审与抽样复现
 
